@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://bfgtrq1leco4x"]
+
+[ext_resource type="Script" uid="uid://4utpu68xdkww" path="res://script/pipe.gd" id="1_n4qla"]
+[ext_resource type="Texture2D" uid="uid://dg2mhq5ef5xy4" path="res://art/pipe.png" id="2_ggt2m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s1rj3"]
+size = Vector2(68, 805.5)
+
+[node name="pipe" type="Node2D" unique_id=1640618444]
+
+[node name="pipe" type="Area2D" parent="." unique_id=651887783]
+script = ExtResource("1_n4qla")
+
+[node name="pipe down" type="Sprite2D" parent="pipe" unique_id=1779859274]
+position = Vector2(0, 901.75006)
+scale = Vector2(2.125, 2.9577205)
+texture = ExtResource("2_ggt2m")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="pipe" unique_id=314088530]
+position = Vector2(0, 902.25)
+shape = SubResource("RectangleShape2D_s1rj3")
+debug_color = Color(0.6901961, 0.28627452, 1, 0.4862745)
+
+[node name="pipe up" type="Sprite2D" parent="pipe" unique_id=68646851]
+position = Vector2(0, 1068.2363)
+scale = Vector2(2.125, 2.9631274)
+texture = ExtResource("2_ggt2m")
+offset = Vector2(0, -400)
+flip_v = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pipe" unique_id=2110084808]
+position = Vector2(0, -117.5)
+shape = SubResource("RectangleShape2D_s1rj3")
+debug_color = Color(0.6901961, 0.28627452, 1, 0.4862745)
+
+[connection signal="body_entered" from="pipe" to="pipe" method="_on_body_entered"]

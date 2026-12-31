@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://bjaid87oho2o"]
+
+[ext_resource type="Texture2D" uid="uid://dsfouec7kimf7" path="res://Flappy Bird Assets 1.6 (Zip)/Flappy Bird Assets/Background/Background2.png" id="1_4gn56"]
+[ext_resource type="Script" uid="uid://xu7hq2dv256g" path="res://screen/main_game.gd" id="1_kit7o"]
+[ext_resource type="Script" uid="uid://dyk342vnqrvfj" path="res://script/bird.gd" id="2_5ueuv"]
+[ext_resource type="Texture2D" uid="uid://b7pi5hk4q27u5" path="res://art/char/Bird1.png" id="2_d3kc4"]
+[ext_resource type="PackedScene" uid="uid://bfgtrq1leco4x" path="res://screen/pipe.tscn" id="2_xclaj"]
+[ext_resource type="Texture2D" uid="uid://c0vvesbrkk5ax" path="res://art/char/Bird2.png" id="3_5ueuv"]
+[ext_resource type="Texture2D" uid="uid://cs5wbwl5curj1" path="res://art/char/Bird4png.png" id="4_kit7o"]
+[ext_resource type="Texture2D" uid="uid://bvgje77674gk" path="res://art/char/Bird3.png" id="5_twv1a"]
+[ext_resource type="Script" uid="uid://bevvtt0alo88v" path="res://script/ground.gd" id="8_lw6ua"]
+[ext_resource type="Texture2D" uid="uid://danhse3wlqmql" path="res://art/background/ground.png" id="8_twv1a"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4gn56"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_d3kc4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_5ueuv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_kit7o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_twv1a")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ql73s"]
+size = Vector2(54, 41)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v0s4m"]
+size = Vector2(1780, 102)
+
+[node name="main_game" type="Node2D" unique_id=2008964966]
+position = Vector2(126, 327)
+script = ExtResource("1_kit7o")
+pipe_screne = ExtResource("2_xclaj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=38950019]
+position = Vector2(306.00006, 89.50003)
+scale = Vector2(3.3749995, 3.2539063)
+texture = ExtResource("1_4gn56")
+
+[node name="bird" type="CharacterBody2D" parent="." unique_id=1470544954]
+position = Vector2(10, 2)
+script = ExtResource("2_5ueuv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="bird" unique_id=1205336362]
+position = Vector2(0, 7.6293945e-06)
+scale = Vector2(3.3281262, 3.3437502)
+sprite_frames = SubResource("SpriteFrames_4gn56")
+frame = 2
+frame_progress = 0.59419537
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bird" unique_id=1894104262]
+shape = SubResource("RectangleShape2D_ql73s")
+metadata/_edit_lock_ = true
+
+[node name="ground" type="Area2D" parent="." unique_id=1037586081]
+script = ExtResource("8_lw6ua")
+metadata/_edit_lock_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="ground" unique_id=2094650282]
+position = Vector2(739, 55.000015)
+scale = Vector2(1.6074073, 0.57708335)
+texture = ExtResource("8_twv1a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ground" unique_id=626248407]
+position = Vector2(730, 557)
+shape = SubResource("RectangleShape2D_v0s4m")
+debug_color = Color(0.9999998, 0.012709551, 0.046869643, 0.41960785)
+
+[node name="pipe timer" type="Timer" parent="." unique_id=778065988]
+
+[connection signal="body_entered" from="ground" to="ground" method="_on_body_entered"]
+[connection signal="timeout" from="pipe timer" to="." method="_on_pipe_timer_timeout"]
