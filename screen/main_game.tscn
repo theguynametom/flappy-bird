@@ -10,6 +10,8 @@
 [ext_resource type="Texture2D" uid="uid://bvgje77674gk" path="res://art/char/Bird3.png" id="5_twv1a"]
 [ext_resource type="Script" uid="uid://bevvtt0alo88v" path="res://script/ground.gd" id="8_lw6ua"]
 [ext_resource type="Texture2D" uid="uid://danhse3wlqmql" path="res://art/background/ground.png" id="8_twv1a"]
+[ext_resource type="AudioStream" uid="uid://t4a6k5l2n7gy" path="res://sfx/kick-sound-effect_GYk8Mpt.mp3" id="11_0tbqm"]
+[ext_resource type="AudioStream" uid="uid://b5e3xmx86o2s3" path="res://sfx/music/boksed - caffeine rush (1).mp3" id="11_fxnsb"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_4gn56"]
 animations = [{
@@ -64,6 +66,7 @@ shape = SubResource("RectangleShape2D_ql73s")
 metadata/_edit_lock_ = true
 
 [node name="ground" type="Area2D" parent="." unique_id=1037586081]
+z_index = 1
 script = ExtResource("8_lw6ua")
 metadata/_edit_lock_ = true
 
@@ -79,5 +82,28 @@ debug_color = Color(0.9999998, 0.012709551, 0.046869643, 0.41960785)
 
 [node name="pipe timer" type="Timer" parent="." unique_id=778065988]
 
+[node name="scored" type="Label" parent="." unique_id=1022981100]
+z_index = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 236.0
+offset_top = -323.0
+offset_right = 352.0
+offset_bottom = -283.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 40
+text = "SCORE:0"
+
+[node name="Node" type="Node" parent="." unique_id=1449969481]
+
+[node name="KickSoundEffectGYk8Mpt" type="AudioStreamPlayer" parent="Node" unique_id=1967401758]
+stream = ExtResource("11_0tbqm")
+
+[node name="music_main" type="AudioStreamPlayer" parent="Node" unique_id=1440612594]
+stream = ExtResource("11_fxnsb")
+autoplay = true
+
 [connection signal="body_entered" from="ground" to="ground" method="_on_body_entered"]
+[connection signal="hit" from="ground" to="." method="_on_ground_hit"]
 [connection signal="timeout" from="pipe timer" to="." method="_on_pipe_timer_timeout"]

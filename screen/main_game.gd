@@ -2,6 +2,8 @@
 #có thể chỉnh ở wait time
 extends Node2D
 @export var pipe_screne: PackedScene
+@onready var music_main: AudioStreamPlayer = $Node/music_main
+@onready var hit_sound: AudioStreamPlayer = $Node/KickSoundEffectGYk8Mpt
 
 var game_run: bool
 var game_over: bool
@@ -15,6 +17,7 @@ const Pipe_delay: int = 50
 const pipe_range: int = 200
 
 func _ready() -> void:
+	music_main.play()
 	screen_size= get_window().size
 	new_game()
 	ground_height =$ground.get_node("Sprite2D").texture.get_height()
@@ -23,6 +26,7 @@ func new_game()->void:
 	game_run=false
 	game_over=false
 	score=0
+	$scored.text="SCORED: " + str(score)
 	pipes.clear()
 	generate_pipes()
 	$bird.reset()
@@ -71,9 +75,33 @@ func generate_pipes():
 	pipe.position.x=screen_size.x+Pipe_delay
 	#xát đinh pipe trục y
 	pipe.position.y=(screen_size.y - ground_height)/2 + randi_range(-pipe_range, pipe_range)
+	#2 dòng connect này để kết nói với hàm
 	pipe.get_node("pipe").hit.connect(bird_hit)
+	pipe.get_node("pipe").scored.connect(scored)
 	add_child(pipe)
 	pipes.append(pipe)
-
+	
+func scored():
+	score+=1
+	$scored.text="SCORED: " + str(score)
+#kiem tra co dung tran ko (ko dung)
+func  check_top():
+	if $bird.position.y<0:
+		$bird.falling=true
+		stop_game()
+#stop game
+func stop_game():
+	$"pipe timer".stop()
+	$bird.flying=false
+	game_run=false
+	game_over=true
+#su li va cham
 func bird_hit():
-	pass
+	music_main.stop()
+	hit_sound.play()
+	$bird.falling=true
+	stop_game()
+#va cham duoi dat
+func _on_ground_hit() -> void:
+	$bird.falling=false
+	stop_game()

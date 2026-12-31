@@ -6,6 +6,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s1rj3"]
 size = Vector2(68, 805.5)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ql73s"]
+size = Vector2(30, 256)
+
 [node name="pipe" type="Node2D" unique_id=1640618444]
 
 [node name="pipe" type="Area2D" parent="." unique_id=651887783]
@@ -33,4 +36,11 @@ position = Vector2(0, -117.5)
 shape = SubResource("RectangleShape2D_s1rj3")
 debug_color = Color(0.6901961, 0.28627452, 1, 0.4862745)
 
+[node name="scro area" type="Area2D" parent="." unique_id=1821318733]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="scro area" unique_id=125016303]
+position = Vector2(66, 391)
+shape = SubResource("RectangleShape2D_ql73s")
+
 [connection signal="body_entered" from="pipe" to="pipe" method="_on_body_entered"]
+[connection signal="body_entered" from="scro area" to="pipe" method="_on_scro_area_body_entered"]
