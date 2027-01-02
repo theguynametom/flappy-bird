@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://danhse3wlqmql" path="res://art/background/ground.png" id="8_twv1a"]
 [ext_resource type="AudioStream" uid="uid://t4a6k5l2n7gy" path="res://sfx/kick-sound-effect_GYk8Mpt.mp3" id="11_0tbqm"]
 [ext_resource type="AudioStream" uid="uid://b5e3xmx86o2s3" path="res://sfx/music/boksed - caffeine rush (1).mp3" id="11_fxnsb"]
+[ext_resource type="AudioStream" uid="uid://wgm57ssxjf6r" path="res://sfx/ding-sound-effect_2.mp3" id="13_rko51"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_4gn56"]
 animations = [{
@@ -103,6 +104,9 @@ stream = ExtResource("11_0tbqm")
 [node name="music_main" type="AudioStreamPlayer" parent="Node" unique_id=1440612594]
 stream = ExtResource("11_fxnsb")
 autoplay = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Node" unique_id=1669443082]
+stream = ExtResource("13_rko51")
 
 [connection signal="body_entered" from="ground" to="ground" method="_on_body_entered"]
 [connection signal="hit" from="ground" to="." method="_on_ground_hit"]

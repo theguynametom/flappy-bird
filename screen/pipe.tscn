@@ -12,6 +12,7 @@ size = Vector2(30, 256)
 [node name="pipe" type="Node2D" unique_id=1640618444]
 
 [node name="pipe" type="Area2D" parent="." unique_id=651887783]
+position = Vector2(0, 82)
 script = ExtResource("1_n4qla")
 
 [node name="pipe down" type="Sprite2D" parent="pipe" unique_id=1779859274]

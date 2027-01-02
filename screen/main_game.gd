@@ -4,6 +4,7 @@ extends Node2D
 @export var pipe_screne: PackedScene
 @onready var music_main: AudioStreamPlayer = $Node/music_main
 @onready var hit_sound: AudioStreamPlayer = $Node/KickSoundEffectGYk8Mpt
+@onready var point: AudioStreamPlayer = $Node/AudioStreamPlayer
 
 var game_run: bool
 var game_over: bool
@@ -14,7 +15,8 @@ var screen_size: Vector2i
 var ground_height: int =1920
 var pipes: Array
 const Pipe_delay: int = 50
-const pipe_range: int = 200
+#chỉnh cái này để chỉnh lệt của pipe
+const pipe_range: int = 150
 
 func _ready() -> void:
 	music_main.play()
@@ -82,13 +84,9 @@ func generate_pipes():
 	pipes.append(pipe)
 	
 func scored():
+	point.play()
 	score+=1
 	$scored.text="SCORED: " + str(score)
-#kiem tra co dung tran ko (ko dung)
-func  check_top():
-	if $bird.position.y<0:
-		$bird.falling=true
-		stop_game()
 #stop game
 func stop_game():
 	$"pipe timer".stop()
